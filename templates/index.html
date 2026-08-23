@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genre Reel — Movie Genre Classifier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="marquee">
+  <div class="marquee-bulbs" aria-hidden="true"></div>
+  <h1>GENRE&nbsp;REEL</h1>
+  <p class="tagline">Feed it a plot. It'll tell you what's playing.</p>
+</header>
+
+<main class="stage">
+  <section class="input-panel">
+    <label for="plot">PLOT SUMMARY</label>
+    <textarea id="plot" placeholder="A washed-up boxer gets one last shot at the title, but an old rival from his past resurfaces to settle a decade-old score..." rows="7"></textarea>
+    <div class="input-row">
+      <span id="wordcount" class="wordcount">0 words</span>
+      <button id="predictBtn" type="button">
+        <span class="btn-label">ROLL FILM</span>
+      </button>
+    </div>
+    <p id="errorMsg" class="error-msg" hidden></p>
+  </section>
+
+  <section id="resultPanel" class="result-panel" hidden>
+    <div class="ticket">
+      <div class="ticket-notch left"></div>
+      <div class="ticket-notch right"></div>
+      <div class="ticket-top">
+        <span class="ticket-eyebrow">NOW SCREENING</span>
+        <h2 id="genreDisplay">—</h2>
+      </div>
+      <div class="ticket-perforation"></div>
+      <div class="ticket-bottom">
+        <span class="ticket-eyebrow">FULL BREAKDOWN</span>
+        <div id="candidateBars" class="candidate-bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="loadingPanel" class="loading-panel" hidden>
+    <div class="reel-spinner" aria-hidden="true"></div>
+    <p>Threading the film...</p>
+  </section>
+</main>
+
+<footer>
+  <p>TF-IDF + Logistic Regression · trained on ~54k IMDb plot summaries · 27 genres</p>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
